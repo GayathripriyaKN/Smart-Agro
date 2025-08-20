@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url('beautiful-view-green-fields-sunrise-canggu-bali.jpg');
+    background-position: center;
+    background-size: cover;
+}
+.container {
+    max-width: 400px;
+    margin: 100px auto;
+    background-color: rgb(253, 246, 246);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+h2 { text-align: center; margin-bottom: 20px; }
+.form-group { margin-bottom: 15px; }
+label { font-size: 14px; color: #333; display: block; margin-bottom: 5px; font-weight: normal; }
+input[type=email], input[type=password] { width:100%; padding:10px; font-size:14px; border:1px solid #ccc; border-radius:4px; }
+button { width:100%; padding:10px; font-size:16px; background-color:#4CAF50; color:white; border:none; border-radius:4px; cursor:pointer; }
+button:hover { background-color:#45a049; }
+.form-footer { text-align:center; margin-top:10px; }
+.form-footer a { color:#4CAF50; text-decoration:none; }
+.form-footer a:hover { text-decoration:underline; }
+.forgot-password { text-align:right; margin-top:10px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Login</h2>
+    <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required>
+    </div>
+    <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required>
+    </div>
+    <button onclick="login()">Login</button>
+
+    <div class="forgot-password">
+        <a href="/forgot_password">Forgot Password?</a>
+    </div>
+    <div class="form-footer">
+        <p>Don't have an account? <a href="signup.html">Sign up here</a></p>
+    </div>
+</div>
+
+<script>
+async function login() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    try {
+        const response = await fetch('http://localhost:8080/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password }),
+            credentials: 'include'
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            alert(errorData.message || 'Login failed!');
+            return;
+        }
+
+        const data = await response.json();
+        if (data.success) {
+            window.location.href = 'index.html';
+        } else {
+            alert(data.message || 'Login failed!');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('An error occurred. Please try again later.');
+    }
+}
+</script>
+
+</body>
+</html>

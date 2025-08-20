@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tractor - Smart Agro</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+    }
+
+    /* Header */
+    header {
+      color: rgb(0, 0, 0);
+      padding: 10px 0;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      padding: 20px;
+    }
+
+    .header p{
+        font-size: 17px;
+    }
+
+    /* Product Details Section */
+    .product-details {
+      display: flex;
+      justify-content: space-between;
+      padding: 30px;
+    }
+
+    .product-details img {
+      max-width: 50%;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      background-image: cover;
+    }
+
+    .product-info {
+      width: 45%;
+    }
+
+    .product-info h2 {
+      font-size: 2rem;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .product-info p {
+      font-size: 1.1rem;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .product-info ul {
+      list-style: none;
+      padding-left: 20px;
+      margin-bottom: 20px;
+      padding: 10px;
+    }
+
+    .product-info li {
+      font-size: 1.1rem;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .buy-button {
+      background-color: #28a745;
+      color: white;
+      padding: 15px 20px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 200px;
+      margin-top: 20px;
+      transition: background-color 0.3s;
+    }
+
+    .buy-button:hover {
+      background-color: #218838;
+    }
+
+    
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <h1>Tractor - Smart Agro</h1>
+    <p>Discover the best farming equipment for your agricultural needs</p>
+  </header>
+
+  <!-- Product Details Section -->
+  <div class="product-details">
+    <!-- Image Section -->
+    <img src="tractor.avif" alt="Tractor" />
+
+    <!-- Info Section -->
+    <div class="product-info">
+      <h2>Powerful Tractor:</h2>
+      <p>The tractor is designed for the most demanding agricultural tasks. Equipped with the latest technology, it provides optimal performance in the field, ensuring that your farm can operate more efficiently.</p>
+      
+      <h3>Features:</h3>
+      <ul>
+        <li>Engine power: 150 HP</li>
+        <li>Fuel-efficient diesel engine</li>
+        <li>Advanced 4-wheel drive system</li>
+        <li>Heavy-duty tires for all terrains</li>
+      </ul>
+
+      <h3>Specifications:</h3>
+      <ul>
+        <li>Model: X2000</li>
+        <li>Weight: 3,500 kg</li>
+        <li>Max Speed: 40 km/h</li>
+      </ul>
+
+      <button class="buy-button" onclick="buyNow()">Buy Now - $15,000</button>
+    </div>
+  </div>
+
+  
+
+  <script>
+    function buyNow() {
+      alert("Thank you for purchasing the Tractor! Proceed to checkout.");
+      // Redirect to checkout page (optional)
+      window.location.href = "checkout.html";
+    }
+  </script>
+
+</body>
+</html>

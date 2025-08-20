@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nearby Veterinary Doctors</title>
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <style>
+    :root {
+      --bg: #f6f9f7;
+      --card: #ffffff;
+      --accent: #22c55e;
+      --text: #0b1b12;
+      --muted: #6b7280;
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; background: var(--bg); color: var(--text); }
+    header {
+      position: sticky; top: 0; z-index: 10; background: var(--card); box-shadow: var(--shadow);
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    .title { display:flex; align-items:center; gap: 12px; }
+    .title h1 { margin:0; font-size: clamp(20px, 3vw, 28px); }
+    .pill { background: #e7f8ee; color: #0f5132; border-radius: 999px; padding: 4px 10px; font-size: 12px; }
+
+    .controls { display:grid; grid-template-columns: 1fr auto auto; gap: 10px; margin-top: 12px; }
+    .controls input[type="text"] { padding: 12px 14px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; }
+    .btn { cursor:pointer; border: none; border-radius: 12px; padding: 12px 16px; background: var(--accent); color:#fff; font-weight: 600; box-shadow: var(--shadow); }
+    .btn.secondary { background: #111827; }
+
+    main { display:grid; grid-template-columns: 2fr 1fr; gap: 16px; padding: 16px; max-width: 1100px; margin: 0 auto; }
+    #map { height: 70vh; width: 100%; border-radius: 16px; box-shadow: var(--shadow); }
+
+    .panel { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); overflow:hidden; display:flex; flex-direction:column; }
+    .panel-header { padding: 12px 14px; border-bottom: 1px solid #eef2f7; display:flex; align-items:center; justify-content:space-between; gap: 8px; }
+    .panel-body { padding: 0; max-height: 70vh; overflow:auto; }
+
+    .result { padding: 14px; border-bottom: 1px solid #f1f5f9; display:grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items:center; }
+    .result .rank { width: 30px; height: 30px; display:grid; place-items:center; border-radius: 8px; background:#f0fdf4; color:#065f46; font-weight:700; }
+    .result h3 { margin:0; font-size: 16px; }
+    .result p { margin:2px 0; color: var(--muted); font-size: 13px; }
+    .chip { display:inline-block; font-size: 12px; padding: 4px 6px; border-radius: 6px; background:#f8fafc; border:1px solid #e5e7eb; margin-right:6px; }
+    .links a { text-decoration:none; font-size: 12px; margin-left: 8px; }
+
+    .empty { padding: 20px; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+      #map { height: 55vh; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="title">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3c-2.9 0-5.25 2.35-5.25 5.25 0 3.9 5.25 9.5 5.25 9.5s5.25-5.6 5.25-9.5C17.25 5.35 14.9 3 12 3zm0 7.125A1.875 1.875 0 1 1 12 6.375a1.875 1.875 0 0 1 0 3.75z" fill="#16a34a"/></svg>
+        <h1>Find Veterinary Doctors Nearby</h1>
+        <span class="pill" id="statusPill">Idle</span>
+      </div>
+      <div class="controls">
+        <input id="searchInput" type="text" placeholder="Search by area/city (optional)…" />
+        <button id="locateBtn" class="btn">Use My Location</button>
+        <button id="searchBtn" class="btn secondary">Search</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="map"></div>
+
+    <aside class="panel">
+      <div class="panel-header">
+        <div>
+          <strong>Results</strong>
+          <span class="chip" title="Adjust in code if needed"><span id="radiusKm">3</span> km radius</span>
+        </div>
+        <select id="sortSelect">
+          <option value="distance">Sort by distance</option>
+          <option value="name">Sort by name</option>
+        </select>
+      </div>
+      <div id="results" class="panel-body">
+        <div class="empty">No results yet. Click <em>Use My Location</em> or type a place and press <em>Search</em>.</div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <script>
+    // ==== Config ====
+    const SEARCH_RADIUS_METERS = 3000; // 3 km. Change as needed.
+    const OVERPASS_ENDPOINT = 'https://overpass-api.de/api/interpreter';
+    const NOMINATIM_SEARCH = 'https://nominatim.openstreetmap.org/search';
+
+    // ==== State ====
+    let map, userMarker, circle;
+    let userLatLng = null;
+    let vetMarkers = [];
+    let lastResults = [];
+
+    // ==== Helpers ====
+    const setStatus = (text) => document.getElementById('statusPill').textContent = text;
+
+    function haversine(lat1, lon1, lat2, lon2) {
+      const toRad = d => d * Math.PI / 180;
+      const R = 6371; // km
+      const dLat = toRad(lat2-lat1);
+      const dLon = toRad(lon2-lon1);
+      const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLon/2)**2;
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+      return R * c;
+    }
+
+    function clearVetMarkers() {
+      vetMarkers.forEach(m => map.removeLayer(m));
+      vetMarkers = [];
+    }
+
+    function renderResults(list) {
+      const container = document.getElementById('results');
+      container.innerHTML = '';
+      if (!list.length) {
+        container.innerHTML = '<div class="empty">No veterinary doctors found within the selected radius.</div>';
+        return;
+      }
+      list.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'result';
+        row.innerHTML = `
+          <div class="rank">${idx+1}</div>
+          <div>
+            <h3>${item.name || 'Veterinary Clinic / Doctor'}</h3>
+            <p>${item.addr || 'Address unavailable'}</p>
+            <div class="chips">
+              ${item.phone ? `<span class="chip">☎ ${item.phone}</span>` : ''}
+              ${item.hours ? `<span class="chip">⏰ ${item.hours}</span>` : ''}
+              <span class="chip">📍 ${item.distance.toFixed(2)} km</span>
+            </div>
+          </div>
+          <div class="links">
+            <a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lon}">Directions</a>
+            <a target="_blank" href="https://www.openstreetmap.org/${item.osm_type}/${item.osm_id}">OSM</a>
+            ${item.website ? `<a target="_blank" href="${item.website}">Website</a>` : ''}
+          </div>
+        `;
+        row.addEventListener('mouseenter', () => item._marker && item._marker.openPopup());
+        container.appendChild(row);
+      });
+    }
+
+    function plotVets(vets) {
+      clearVetMarkers();
+      vets.forEach(v => {
+        const marker = L.marker([v.lat, v.lon]).addTo(map);
+        marker.bindPopup(`<strong>${v.name || 'Veterinary Clinic / Doctor'}</strong><br>${v.addr || ''}<br>${(v.phone||'')}`);
+        v._marker = marker;
+        vetMarkers.push(marker);
+      });
+    }
+
+    function sortAndRender(sortBy = 'distance') {
+      const results = [...lastResults];
+      if (sortBy === 'name') results.sort((a,b) => (a.name||'').localeCompare(b.name||''));
+      else results.sort((a,b) => a.distance - b.distance);
+      renderResults(results);
+      plotVets(results);
+    }
+
+    async function queryOverpass(lat, lon) {
+      setStatus('Searching…');
+      const query = `
+        [out:json][timeout:25];
+        (
+          node["amenity"="veterinary"](around:${SEARCH_RADIUS_METERS},${lat},${lon});
+          node["healthcare"="veterinary"](around:${SEARCH_RADIUS_METERS},${lat},${lon});
+          way["amenity"="veterinary"](around:${SEARCH_RADIUS_METERS},${lat},${lon});
+          way["healthcare"="veterinary"](around:${SEARCH_RADIUS_METERS},${lat},${lon});
+          relation["amenity"="veterinary"](around:${SEARCH_RADIUS_METERS},${lat},${lon});
+          relation["healthcare"="veterinary"](around:${SEARCH_RADIUS_METERS},${lat},${lon});
+        );
+        out center tags;`;
+
+      const res = await fetch(OVERPASS_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+        body: new URLSearchParams({ data: query })
+      });
+      if (!res.ok) throw new Error('Overpass request failed');
+      const data = await res.json();
+
+const items = (data.elements || [])
+  .map(el => {
+    const lat = el.lat || (el.center && el.center.lat);
+    const lon = el.lon || (el.center && el.center.lon);
+    const tags = el.tags || {};
+    return {
+      lat, lon,
+      name: tags.name,
+      phone: tags.phone || tags['contact:phone'] || '',
+      website: tags.website || tags['contact:website'] || '',
+      hours: tags.opening_hours || '',
+      addr: [tags['addr:housenumber'], tags['addr:street'], tags['addr:city']]
+              .filter(Boolean).join(', '),
+      osm_type: el.type,
+      osm_id: el.id
+    };
+  })
+  .filter(v => v.lat && v.lon);   // ✅ now outside map
+
+      items.forEach(v => v.distance = userLatLng ? haversine(userLatLng.lat, userLatLng.lng, v.lat, v.lon) : 0);
+      lastResults = items;
+      sortAndRender(document.getElementById('sortSelect').value);
+      setStatus(`${items.length} found`);
+    }
+
+    async function geocode(place) {
+      const url = new URL(NOMINATIM_SEARCH);
+      url.searchParams.set('format', 'jsonv2');
+      url.searchParams.set('limit', '1');
+      url.searchParams.set('q', place);
+      const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+      if (!res.ok) throw new Error('Geocoding failed');
+      const data = await res.json();
+      if (!data.length) throw new Error('Place not found');
+      return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon), display: data[0].display_name };
+    }
+
+    function setUserLocation(lat, lon, label = 'You are here') {
+      userLatLng = { lat, lng: lon };
+      if (!map) {
+        map = L.map('map').setView([lat, lon], 14);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+      } else {
+        map.setView([lat, lon], 14);
+      }
+      if (userMarker) userMarker.remove();
+      if (circle) circle.remove();
+      userMarker = L.marker([lat, lon], { title: label }).addTo(map).bindPopup(label).openPopup();
+      circle = L.circle([lat, lon], { radius: SEARCH_RADIUS_METERS, color: '#22c55e' }).addTo(map);
+    }
+
+    async function locateAndSearch() {
+      setStatus('Locating…');
+      if (!('geolocation' in navigator)) {
+        alert('Geolocation is not supported by your browser. Try typing a location in the search box.');
+        setStatus('Geolocation unavailable');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        const { latitude, longitude } = pos.coords;
+        setUserLocation(latitude, longitude);
+        await queryOverpass(latitude, longitude);
+      }, (err) => {
+        console.error(err);
+        alert('Could not get your location. You can type a place name and press Search.');
+        setStatus('Location denied');
+      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+    }
+
+    // ==== Events ====
+    document.getElementById('locateBtn').addEventListener('click', locateAndSearch);
+    document.getElementById('searchBtn').addEventListener('click', async () => {
+      const q = document.getElementById('searchInput').value.trim();
+      if (!q) { alert('Type a place, e.g., "Coimbatore" or "Anna Nagar, Chennai"'); return; }
+      try {
+        setStatus('Geocoding…');
+        const place = await geocode(q);
+        setUserLocation(place.lat, place.lon, place.display);
+        await queryOverpass(place.lat, place.lon);
+      } catch(e) {
+        console.error(e);
+        alert(e.message || 'Search failed');
+        setStatus('Search failed');
+      }
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', () => sortAndRender(document.getElementById('sortSelect').value));
+
+    // Auto-try geolocation on load for convenience (you can remove this)
+    window.addEventListener('load', () => {
+      setStatus('Ready');
+      // Uncomment to auto-locate on load:
+      // locateAndSearch();
+    });
+  </script>
+</body>
+</html>

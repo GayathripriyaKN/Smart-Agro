@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Agro</title>
+    <style>
+        *{ margin:0; padding:0; box-sizing:border-box; }
+
+        body, html { font-family: Arial, sans-serif; }
+
+        .main{
+            width:100%;
+            background-image:url('beautiful-view-green-fields-sunrise-canggu-bali.jpg');
+            background-position:center;
+            background-size:cover;
+            min-height:100vh;
+        }
+
+        .navbar{
+            width:1400px;
+            margin:auto;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            height:75px;
+        }
+
+        .logo{
+            color: rgb(10,10,10);
+            font-size:35px;
+            font-weight:bold;
+        }
+
+        .menu ul{
+            display:flex;
+            list-style:none;
+        }
+
+        .menu ul li{
+            margin-left:62px;
+            font-size:18px;
+        }
+
+        .menu ul li a{
+            text-decoration:none;
+            color: rgb(10,10,10);
+            font-weight:bolder;
+            transition:0.4s;
+        }
+
+        .menu ul li a:hover{
+            color: rgb(242,249,243);
+        }
+
+        .content{
+            width:1400px;
+            margin:auto;
+            color:#000702;
+            font-weight:bold;
+            padding-top:50px;
+            text-align:center;
+        }
+
+        .content h1{
+            font-family:'Times New Roman';
+            font-size:60px;
+            margin-top:9%;
+            letter-spacing:2px;
+            font-weight:bold;
+        }
+
+        .content span{
+            color:#11741b;
+        }
+
+        .content h2{
+            font-size:30px;
+            margin:20px 0;
+        }
+
+        .cn{
+            width:160px;
+            height:40px;
+            background-color:rgb(111,238,193);
+            border:none;
+            font-size:18px;
+            font-weight:bold;
+            border-radius:10px;
+            cursor:pointer;
+        }
+
+        .cn:hover{
+            background-color:#fff;
+        }
+
+        .about, .services{
+            width:80%;
+            margin:auto;
+            text-align:center;
+            padding-top:100px;
+        }
+
+        .about h1, .services h1{
+            font-size:36px;
+            margin-bottom:20px;
+        }
+
+        .about h2{
+            color:#04580c;
+            margin-bottom:20px;
+        }
+
+        .about p, .services p{
+            font-size:16px;
+            font-weight:300;
+            line-height:22px;
+            padding:10px;
+        }
+
+        .row{
+            display:flex;
+            justify-content:space-between;
+            margin-top:5%;
+            flex-wrap:wrap;
+        }
+
+        .about-col, .service-col{
+            flex-basis:31%;
+            background:#b8e7bd;
+            border-radius:10px;
+            margin-bottom:5%;
+            padding:20px 12px;
+            box-sizing:border-box;
+            transition:0.5s;
+        }
+
+        .about-col:hover, .service-col:hover{
+            transform:scale(1.05);
+            box-shadow:0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .service-col img{
+            width:100%;
+            border-radius:10px;
+        }
+
+        footer{
+            background-color:#000702;
+            color:white;
+            text-align:center;
+            padding:10px 0;
+            position:fixed;
+            width:100%;
+            bottom:0;
+        }
+
+        #userMenu{
+            margin-left:20px;
+            color:green;
+            font-weight:bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="main">
+        <div class="navbar">
+            <div class="logo">Smart Agro</div>
+            <div class="menu">
+                <ul>
+                    <li><a href="#">HOME</a></li>
+                    <li><a href="#about">ABOUT</a></li>
+                    <li><a href="#services">SERVICES</a></li>
+                    <li><a href="#">CONTACT</a></li>
+                    <li id="userMenu"></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content">
+            <h1>Smart <span>Farming</span></h1>
+            <h2>To experience smart farming with us</h2>
+            <button class="cn"><a href="/signup.html" style="text-decoration:none; color:black;">JOIN US</a></button>
+        </div>
+    </div>
+
+    <section class="about" id="about">
+        <h1>ABOUT US</h1>
+        <h2>Welcome to SMART AGRO – Your Trusted Partner in Farming Solutions!</h2>
+        <p>At SMART AGRO, we empower farmers, growers, and agricultural enthusiasts with high-quality equipment, fresh produce, and cattle needs.</p>
+
+        <h3>What We Offer:</h3>
+        <div class="row">
+            <div class="about-col">
+                <h4>Farming Equipment</h4>
+                <p>Modern tools and machinery for all farms: tractors, irrigation, seeders, and more.</p>
+            </div>
+            <div class="about-col" onclick="location.href='/farm produce.html'"  style="cursor:pointer;">
+                <h4>Farm Produce</h4>
+                <p>Fresh, organic produce directly from our fields to your home or business.</p>
+            </div>
+            <a href="cattleneeds.html" class="about-col" style="display:block; text-decoration:none; color:inherit;">
+                <h4>Cattle Needs</h4>
+                <p>Supplies and care products for healthy and productive livestock.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h1>SERVICES</h1>
+        <p>Comprehensive solutions for farmers, livestock owners, and businesses.</p>
+
+        <div class="row">
+            <div class="service-col">
+                <img src="/images/agri machine.avif" alt="Farming Equipment">
+                <h4>Farming Equipment Sales and Support</h4>
+                <p>Tools and machinery to boost productivity on farms of all sizes.</p>
+            </div>
+            <div class="service-col">
+                <a href="vetfinder.html" class="about-col" style="display:block; text-decoration:none; color:inherit;">
+                <img src="/images/cattle.jpg" alt="Cattle Needs">
+                <h4>Finding Veterinary Doctor</h4>
+                <p>Specialized livestock supplies and services for healthy cattle.</p>
+                </a>
+            </div>
+            <div class="service-col">
+                <img src="/images/fresh.jpg" alt="Fresh Produce">
+                <h4>Fresh Farm Produce Supply</h4>
+                <p>Farm-fresh produce grown with care and harvested at peak ripeness.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 SMART AGRO. All Rights Reserved.
+    </footer>
+
+    <script>
+        async function showUser() {
+            try {
+                const response = await fetch('http://localhost:8080/api/auth/current-user', {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+
+                if(response.ok){
+                    const user = await response.json();
+                    if(user.username){
+                        document.getElementById('userMenu').innerText = `Hello, ${user.username}`;
+                    }
+                }
+            } catch(error){
+                console.error('Error fetching user:', error);
+            }
+        }
+
+        // Call on page load
+        showUser();
+    </script>
+
+</body>
+</html>

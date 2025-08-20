@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buy Now - Smart Agro</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      background-image: url('buy.jpg');
+      background-position: center;
+      background-size: cover;
+    }
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      background-color: rgb(255, 255, 255);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    h1 { text-align: center; margin-bottom: 20px; color: #333; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 5px; color: #555; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;
+    }
+    .form-group textarea { resize: none; }
+    .summary {
+      margin: 20px 0;
+      padding: 15px;
+      background-color: #f1f1f1;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    .summary h2 { margin-bottom: 10px; font-size: 1.5rem; }
+    .summary p { margin: 5px 0; font-size: 1rem; color: #333; }
+    .btn-container { text-align: center; }
+    .btn {
+      padding: 12px 20px;
+      font-size: 1rem;
+      color: white;
+      background-color: #28a745;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .btn:hover { background-color: #218838; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Buy Now</h1>
+
+    <!-- Product Selection -->
+    <div class="form-group">
+      <label for="product">Select Product</label>
+      <select id="product" onchange="updatePrice()" required>
+        <option value="" data-price="0">-- Select a product --</option>
+        <option value="Milk" data-price="40">Fresh Milk - ₹40/L</option>
+        <option value="Ghee" data-price="680">Ghee - ₹680/L</option>
+        <option value="Butter" data-price="100">Butter - ₹100/pack</option>
+        <!-- Add other products as needed -->
+      </select>
+    </div>
+
+    <!-- Quantity -->
+    <div class="form-group">
+      <label for="quantity">Quantity (kg or L)</label>
+      <input type="number" id="quantity" placeholder="Enter quantity" min="1" onchange="updatePrice()" required>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="summary">
+      <h2>Order Summary</h2>
+      <p><strong>Product:</strong> <span id="selected-product">None</span></p>
+      <p><strong>Price per unit:</strong> ₹<span id="unit-price">0</span></p>
+      <p><strong>Quantity:</strong> <span id="selected-quantity">0</span></p>
+      <p><strong>Total Price:</strong> ₹<span id="total-price">0</span></p>
+    </div>
+
+    <!-- Buyer Information Form -->
+    <form id="buynow">
+      <div class="form-group">
+        <label for="Fullname">Full Name</label>
+        <input type="text" id="Fullname" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phoneno">Phone Number</label>
+        <input type="tel" id="phoneno" placeholder="Enter your phone number" required>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Shipping Address</label>
+        <textarea id="address" rows="4" placeholder="Enter your complete address" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="city">City</label>
+        <input type="text" id="city" placeholder="Enter your city" required>
+      </div>
+
+      <div class="form-group">
+        <label for="state">State</label>
+        <input type="text" id="state" placeholder="Enter your state" required>
+      </div>
+
+      <div class="form-group">
+        <label for="zipcode">ZIP Code</label>
+        <input type="text" id="zipcode" placeholder="Enter your ZIP code" required>
+      </div>
+
+      <div class="form-group">
+        <label for="paymentmethod">Payment Method</label>
+        <select id="paymentmethod" required>
+          <option value="credit-card">Credit Card</option>
+          <option value="debit-card">Debit Card</option>
+          <option value="net-banking">Net Banking</option>
+          <option value="upi">UPI</option>
+          <option value="cod">Cash on Delivery</option>
+        </select>
+      </div>
+
+      <div class="btn-container">
+        <button type="submit" class="btn">Confirm Order</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Update summary
+    function updatePrice() {
+      const productSelect = document.getElementById("product");
+      const selectedOption = productSelect.options[productSelect.selectedIndex];
+      const pricePerUnit = parseFloat(selectedOption.getAttribute("data-price"));
+      const quantity = parseFloat(document.getElementById("quantity").value) || 0;
+      document.getElementById("selected-product").textContent = selectedOption.value || "None";
+      document.getElementById("unit-price").textContent = pricePerUnit.toFixed(2);
+      document.getElementById("selected-quantity").textContent = quantity;
+      document.getElementById("total-price").textContent = (pricePerUnit * quantity).toFixed(2);
+    }
+
+    // Submit order to Spring Boot backend
+    document.getElementById('buynow').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const orderData = {
+        productName: document.getElementById('product').value,
+        unitPrice: parseFloat(document.getElementById('unit-price').textContent),
+        quantity: parseFloat(document.getElementById('quantity').value),
+        totalPrice: parseFloat(document.getElementById('total-price').textContent),
+        fullName: document.getElementById('Fullname').value,
+        email: document.getElementById('email').value,
+        phoneNumber: document.getElementById('phoneno').value,
+        address: document.getElementById('address').value,
+        city: document.getElementById('city').value,
+        state: document.getElementById('state').value,
+        zipCode: document.getElementById('zipcode').value,
+        paymentMethod: document.getElementById('paymentmethod').value
+      };
+
+      try {
+        const response = await fetch('http://localhost:8080/api/orders/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(orderData)
+        });
+
+        const result = await response.json();
+        alert(result.message || 'Order submitted successfully!');
+        document.getElementById('buynow').reset();
+        updatePrice(); // reset summary
+      } catch (error) {
+        console.error(error);
+        alert('Failed to submit order.');
+      }
+    });
+  </script>
+</body>
+</html>

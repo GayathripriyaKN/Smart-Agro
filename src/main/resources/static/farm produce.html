@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farm Produce - Smart Agro</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: rgb(253, 246, 246);
+      margin: 0;
+    }
+
+    /* Header */
+    header {
+      color: rgb(0, 0, 0);
+      padding: 10px 0;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      padding: 20px;
+    }
+
+    header p {
+      font-size: 22px;
+    }
+
+    /* Section Titles */
+    section h2 {
+      text-align: center;
+      font-size: 2rem;
+      color: #333;
+      margin: 20px 0;
+      text-transform: uppercase;
+    }
+
+    /* Product Grid Section */
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .product-card {
+      width: 300px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .product-card img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      width: 400px; /* Set a fixed width */
+      height: 200px; /* Set a fixed height */
+      object-fit: cover; /* Ensures the image fits without distortion */
+    }
+
+    .product-card h3 {
+      font-size: 1.5rem;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .product-card p {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .product-card .price {
+      font-size: 1.2rem;
+      color: #28a745;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .buy-button {
+      background-color: #28a745;
+      color: white;
+      padding: 10px 15px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .buy-button:hover {
+      background-color: #218838;
+
+    }
+
+    .buy-button {
+      display: inline-block; /* Ensures it looks like a button */
+      background-color: #28a745;
+      color: white;
+      text-decoration: none; /* Removes underline from links */
+      padding: 10px 15px;
+      font-size: 1rem;
+      border: none; /* No border */
+      border-radius: 5px; /* Rounded corners */
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      text-align: center;
+    }
+
+    .buy-button:hover {
+      background-color: #218838; /* Darker green on hover */
+    }
+
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 10px;
+      background-color: #333;
+      color: white;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <h1>Farm Produce - Smart Agro</h1>
+    <p>Fresh and organic produce directly from our farm to your table</p>
+  </header>
+
+  <!-- Dairy Products Section -->
+  <section id="dairy-products">
+    <h2>Dairy Products</h2>
+    <div class="product-grid">
+      <div class="product-card"><img src="milk.jpg" alt="Milk"><h3>Fresh Milk</h3><p>Pure fresh milk.</p><p class="price">₹40 / L</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="ghee.webp" alt="Ghee"><h3>Organic Ghee</h3><p>Rich, flavorful ghee.</p><p class="price">₹680 / jar</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="butter.avif" alt="Butter"><h3>Farm Butter</h3><p>Creamy and fresh butter.</p><p class="price">₹100/ pack</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="curd.jpg" alt="Curd"><h3>Homemade Curd</h3><p>Thick and creamy curd.</p><p class="price">₹15 / pack</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="buttermilk.webp" alt="Buttermilk"><h3>Chilled Buttermilk</h3><p>Refreshing drink.</p><p class="price">₹20 / glass</p><a href="buynow.html"  class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="palkova.jpeg" alt="Palkova"><h3>Palkova</h3><p>Sweet milk dessert.</p><p class="price">₹500 / kg</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+    </div>
+  </section>
+
+  <!-- Fruits Section -->
+  <section id="fruits">
+    <h2>Fruits</h2>
+    <div class="product-grid">
+      <div class="product-card"><img src="/images/apples.jpg" alt="Apples"><h3>Apples</h3><p>Crisp and sweet apples.</p><p class="price">₹150 / lb</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="oranges.jpg" alt="Oranges"><h3>Oranges</h3><p>Juicy and tangy oranges.</p><p class="price">₹170 / lb</p><a href="buynow.html"  class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="bananas.jpg" alt="Bananas"><h3>Bananas</h3><p>Fresh and sweet bananas.</p><p class="price">₹100 / lb</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="guava.jpg" alt="Guava"><h3>Guava</h3><p>Sweet and tangy guava.</p><p class="price">₹140 / lb</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="mango.webp" alt="Mango"><h3>Mango</h3><p>Juicy and flavorful mango.</p><p class="price">₹200 / kg</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="waterapple.avif" alt="Water Apples"><h3>Water Apples</h3><p>Crisp and hydrating water apples.</p><p class="price">₹150 / lb</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="melons.jpg" alt="Watermelon"><h3>Watermelon</h3><p>Refreshing and sweet watermelon.</p><p class="price">₹120 / piece</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+    </div>
+  </section>
+
+  <!-- Vegetables Section -->
+  <section id="vegetables">
+    <h2>Vegetables</h2>
+    <div class="product-grid">
+      <div class="product-card"><img src="carrot.jpg" alt="Carrots"><h3>Carrots</h3><p>Organic carrots.</p><p class="price">₹50 / kg</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="beetroot.webp" alt="Beetroot"><h3>Beetroot</h3><p>Fresh and earthy beetroot.</p><p class="price">₹40 / kg</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="beans.webp" alt="Beans"><h3>Beans</h3><p>Crisp and tender beans.</p><p class="price">₹110 / kg</p><a href="buynow.html"  class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="onions.webp" alt="Onions"><h3>Onions</h3><p>Sweet and pungent onions.</p><p class="price">₹30 / kg</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="garlic.webp" alt="Garlic"><h3>Garlic</h3><p>Strong and aromatic garlic.</p><p class="price">₹220 / kg</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="tomatoes.png" alt="Tomatoes"><h3>Tomatoes</h3><p>Fresh and ripe tomatoes.</p><p class="price">₹60 / kg</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="spinach.webp" alt="Spinach"><h3>Spinach</h3><p>Fresh and leafy spinach.</p><p class="price">₹35 / pack</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+    </div>
+  </section>
+
+  <!-- Flowers Section -->
+  <section id="flowers">
+    <h2>Flowers</h2>
+    <div class="product-grid">
+      <div class="product-card"><img src="arali.webp" alt="Arali"><h3>Arali</h3><p>Fragrant Arali flowers.</p><p class="price">₹300 / kg</p><a href="buynow.html"class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="rose.jpg" alt="Budrose"><h3>Budrose</h3><p>Lovely bud roses.</p><p class="price">₹1000 / kg</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="malli.jpg" alt="Gundumalli"><h3>Gundumalli</h3><p>Fresh gundumalli flowers.</p><p class="price">₹2000 / kg</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="jasmine.webp" alt="Jasmine"><h3>Jasmine</h3><p>Scented jasmine flowers.</p><p class="price">₹2500 / kg</p><a href="buynow.html"class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="lily.jpg" alt="Lily"><h3>Lily</h3><p>Elegant lily flowers.</p><p class="price">₹595 / kg</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="sambangi.jpg" alt="Sambangi"><h3>Sambangi</h3><p>Lovely sambangi flowers.</p><p class="price">₹150 / kg</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="sendumalli.jpg" alt="Sendumali"><h3>Sendumali</h3><p>Bright sendumali flowers.</p><p class="price">₹200 / kg</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="hibiscus.jpg" alt="Hibiscus"><h3>Hibiscus</h3><p>Colorful hibiscus flowers.</p><p class="price">₹20 / piece</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+    </div>
+  </section>
+
+  <!-- Oil & Honey Section -->
+  <section id="oil-honey">
+    <h2>Oil & Honey</h2>
+    <div class="product-grid">
+      <div class="product-card"><img src="oliveoil.jpg" alt="Olive Oil"><h3>Olive Oil</h3><p>Healthy cooking oil.</p><p class="price">₹1020 / bottle</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="palm oil.jpg" alt="Palm Oil"><h3>Palm Oil</h3><p>Organic palm oil.</p><p class="price">₹850 / bottle</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="Vegetable-Oil.jpeg" alt="Vegetable Oil"><h3>Vegetable Oil</h3><p>Refined vegetable oil.</p><p class="price">₹680 / bottle</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="sunflower oil.jpg" alt="Sunflower Oil"><h3>Sunflower Oil</h3><p>Pure sunflower oil.</p><p class="price">₹765 / bottle</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="avocado oil.webp" alt="Avocado Oil"><h3>Avocado Oil</h3><p>Healthy avocado oil.</p><p class="price">₹1275 / bottle</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="peanut oil.cms" alt="Peanut Oil"><h3>Peanut Oil</h3><p>Rich peanut oil.</p><p class="price">₹680 / bottle</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="honey.jpg" alt="Honey"><h3>Fresh Honey</h3><p>Pure and natural honey.</p><p class="price">₹1020 / jar</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+    </div>
+  </section>
+
+ 
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cattle Needs - Smart Agro</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background-color: rgb(253, 246, 246); margin: 0; }
+
+    /* Header */
+    header { color: rgb(0, 0, 0); padding: 10px 0; text-align: center; }
+    header h1 { margin: 0; font-size: 2.5rem; padding: 20px; }
+    header p { font-size: 22px; }
+
+    /* Section Titles */
+    section h2 { text-align: center; font-size: 2rem; color: #333; margin: 20px 0; text-transform: uppercase; }
+
+    /* Product Grid Section */
+    .product-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 30px; }
+    .product-card { width: 300px; background-color: white; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); text-align: center; padding: 20px; transition: transform 0.3s, box-shadow 0.3s; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); }
+    .product-card img { max-width: 100%; border-radius: 10px; margin-bottom: 15px; width: 400px; height: 200px; object-fit: cover; }
+    .product-card h3 { font-size: 1.5rem; color: #333; margin-bottom: 10px; }
+    .product-card p { font-size: 1rem; color: #555; margin-bottom: 15px; }
+    .product-card .price { font-size: 1.2rem; color: #28a745; margin-bottom: 15px; font-weight: bold; }
+    .buy-button { display: inline-block; background-color: #28a745; color: white; text-decoration: none; padding: 10px 15px; font-size: 1rem; border-radius: 5px; cursor: pointer; transition: background-color 0.3s ease; text-align: center; }
+    .buy-button:hover { background-color: #218838; }
+
+    /* Footer */
+    footer { text-align: center; padding: 10px; background-color: #333; color: white; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <h1>Cattle Needs - Smart Agro</h1>
+    <p>Everything your cattle need for healthy growth and productivity</p>
+  </header>
+
+  <!-- Cattle Feed Section -->
+  <section id="cattle-feed">
+    <h2>Cattle Feed</h2>
+    <div class="product-grid">
+      <div class="product-card"><img src="images/cattle-feed1.jpg" alt="Cattle Feed"><h3>Premium Cattle Feed</h3><p>High-quality nutritional feed.</p><p class="price">₹50 / kg</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="images/cattle-feed2.jpg" alt="Hay"><h3>Fresh Hay</h3><p>Nutritious and organic hay.</p><p class="price">₹30 / bundle</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="images/cattle-feed3.jpg" alt="Silage"><h3>Silage</h3><p>Green silage for better digestion.</p><p class="price">₹40 / kg</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="images/minerals.jpg" alt="Minerals"><h3>Mineral Mix</h3><p>Essential minerals for cattle.</p><p class="price">₹100 / pack</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="images/vitamins.jpg" alt="Vitamin Supplements"><h3>Vitamin Supplements</h3><p>Boost immunity and health.</p><p class="price">₹120 / bottle</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+    </div>
+  </section>
+
+  <!-- Milking & Dairy Section -->
+  <section id="dairy-supplies">
+    <h2>Dairy & Milking</h2>
+    <div class="product-grid">
+      <div class="product-card"><img src="images/milking-machine.jpg" alt="Milking Machine"><h3>Milking Machine</h3><p>Automatic milking for cows.</p><p class="price">₹8000 / unit</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="images/bucket.jpg" alt="Buckets"><h3>Feed Buckets</h3><p>Durable and easy to clean.</p><p class="price">₹250 / piece</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="images/water-tank.jpg" alt="Water Tank"><h3>Water Tank</h3><p>Clean water for your cattle.</p><p class="price">₹1500 / unit</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+    </div>
+  </section>
+
+  <!-- Health & Care Section -->
+  <section id="health-care">
+    <h2>Health & Care</h2>
+    <div class="product-grid">
+      <div class="product-card"><img src="images/deworming.jpg" alt="Deworming"><h3>Deworming Medicine</h3><p>Keep your cattle parasite-free.</p><p class="price">₹200 / pack</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="images/vaccine.jpg" alt="Vaccines"><h3>Vaccines</h3><p>Prevent common diseases.</p><p class="price">₹500 / vial</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="images/ointment.jpg" alt="Ointment"><h3>Skin Ointments</h3><p>Treat skin infections and wounds.</p><p class="price">₹150 / tube</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="images/hoof-care.jpg" alt="Hoof Care"><h3>Hoof Care Kit</h3><p>Keep hooves healthy and strong.</p><p class="price">₹300 / kit</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+      <div class="product-card"><img src="images/feeding-supplement.jpg" alt="Feeding Supplement"><h3>Feeding Supplement</h3><p>Enhances milk production.</p><p class="price">₹250 / pack</p><a href="buynow.html" class="buy-button">Buy Now</a></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Smart Agro. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

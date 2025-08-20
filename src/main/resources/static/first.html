@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Welcome to My Website</title>
+    <style>
+        *{
+    margin: 0;
+    padding: 0;
+}
+
+.main{
+    width: 100%;
+    background-image: url('beautiful-view-green-fields-sunrise-captured-canggu-bali.jpg'); 
+    background-position:center;
+    background-size:cover;
+    height:100vh;
+}
+
+.navbar{
+    width: 1400px;
+    height: 75px;
+    margin:auto;
+}
+
+.icon{
+    width: 300px;
+    float: left;
+    height: 50px;
+}
+
+.logo{
+    color: rgb(10, 10, 10);
+    font-size: 35px;
+    font-family: Arial;
+    padding-left: 10px;
+    float: left;
+    padding-top: 15px;
+}
+
+.menu{
+    width: 400px;
+    float: left;
+    height: 70px;
+}
+
+ul{
+    float: left;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+ul li{
+    list-style: none;
+    margin-left: 62px;
+    margin-top: 27px;
+    font-size: 18px;
+}
+
+ul li a{
+    text-decoration: none;
+    color:rgb(10, 10, 10);
+    font-family: Arial;
+    font-weight: bolder;
+    transition: 0.4s ease-in-out;
+}
+
+ul li a:hover{
+    color:rgb(242, 249, 243);
+}
+
+.search{
+    width: 330px;
+    float: left;
+    margin-left: 270px;
+}
+
+.srch{
+    font-family: 'Times New Roman';
+    width: 200px;
+    height: 40px;
+    background: transparent;
+    border: 1px solid rgb(10, 10, 10);
+    margin-top: 13px;
+    color: rgb(10, 10, 10);
+    border-right: none;
+    font-size: 16px;
+    float: left;
+    padding: 10px;
+    border-bottom-left-radius: 5px;
+    border-top-left-radius: 5px;
+}
+
+.btn{
+    width: 100px;
+    height: 40px;
+    background: rgb(10, 10, 10);
+    border:2px solid rgb(10, 10, 10);
+    margin-top: 13px;
+    color: #fff;
+    font-size: 15px;
+    border-bottom-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+.btn:focus{
+    outline: none;
+}
+
+.srch:focus{
+    outline: none;
+}
+
+footer {
+    background-color: #000702;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+}
+
+.content{
+    width: 1400px;
+    height: auto;
+    margin: auto;
+    color: #000702;
+    position: relative;
+    font-style: normal;
+    font-weight: bold;
+}
+
+.content h2{
+    width: 1400px;
+    height: auto;
+    margin: auto;
+    padding-left: 20px;
+    padding-bottom: 25px;
+    font-family: Arial;
+    letter-spacing: 1.2px;
+    line-height: 30px;
+    color: #0b0b0b;
+    font-size: 30px;
+}
+
+.content h1{
+    font-family: 'Times New Roman';
+    font-size: 60px;
+    padding-left: 20px;
+    margin-top: 9%;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.content .cn{
+    width: 160px;
+    height: 40px;
+    background-color: rgb(111, 238, 193);
+    border: none;
+    margin-bottom: 10px;
+    margin-left: 20px;
+    font-size: 18px;
+    font-family: Arial;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.content .cn a{
+    text-decoration: none;
+}
+
+.cn:hover{
+    background-color: #fff;
+}
+
+.content span{
+    color: #11741b;
+    font-size: 60px;
+}
+
+/*----- about ------*/
+
+.about{
+    width: 80%;
+    margin: auto;
+    text-align: center;
+    padding-top: 100px;
+}
+h1{
+    font-size: 36px;
+    font-weight: 600;
+}
+p{
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    padding: 10px;
+}
+
+h2{
+    padding: 10px;
+    color: #04580c;
+}
+
+h3{
+    padding: 20px;
+    font-size: 24px;
+}
+
+h4{
+    color: #105a18;
+    font-size: 18px;
+}
+
+
+.row{
+    margin-top: 5%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.about-col{
+    flex-basis: 31%;
+    background: #b8e7bd;
+    border-radius: 10px;
+    margin-bottom: 5%;
+    padding: 20px 12px;
+    box-sizing: border-box;
+    transition: 0.5s;
+}
+
+.about-col:hover{
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/*----- service ------*/
+.services{
+    width: 80%;
+    margin: auto;
+    text-align: center;
+    padding-top: 100px;
+}
+
+.service-col{
+    flex-basis: 31%;
+    border-radius: 10px;
+    margin-bottom: 5%;
+    text-align: left;
+}
+
+.service-col img{
+    width: 100%;
+    border-radius: 10px;
+}
+
+.service-col h4{
+    margin-top: 16px;
+    margin-bottom: 15px;
+    text-align: left;
+
+}
+
+.service-col p{
+    padding: 0;
+}
+
+.service-col:hover{
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+
+    </style>
+    <style>
+        /* Basic Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #1fa14f;
+            
+        }
+
+        header {
+            background-color: #333;
+            color: rgb(42, 244, 89);
+            padding: 50px 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 6em;
+        }
+        /* Set the background image for the header */
+.header {
+    background-image: url('header.jpeg'); /* Add the path to your image */
+    background-size: cover; /* Cover the entire header */
+    background-position: center; /* Center the background image */
+    height: 300px; /* Adjust height as needed */
+    color: white; /* Set text color to white or any other color that contrasts with your background */
+    text-align: center; /* Center the text inside the header */
+    padding: 50px 0; /* Add padding for spacing */
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 3em; /* Adjust font size as needed */
+}
+
+.header p {
+    font-size: 1.2em; /* Adjust font size for the tagline */
+}
+
+
+        nav {
+            background-color: #0d0d0d;
+            text-align: center;
+            padding: 10px;
+        }
+
+        nav a {
+            color: rgb(254, 254, 254);
+            margin: 0 15px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .hero {body {
+            font-family: 'Times New Roman', Times, serif, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #1fa14f;
+        }
+            text-align: center;
+            padding: 120px;
+            color: white;
+        }
+        .hero {
+            padding: 122px;
+            background-image: url('sample.jpeg'); 
+            background-size: cover;
+            background-position: center;
+            color: rgb(248, 242, 242);
+        }
+
+
+        .hero h1 {
+            font-size: 3em;
+        }
+
+        .hero p {
+            font-size: 2em;
+        }
+
+        .button {
+            background-color: #1ada67;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+        }
+
+        .button:hover {
+            background-color: #0be859;
+        }
+
+        footer {
+            background-color: #000702;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>SMART AGRO</h1>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to Our Website</h1>
+        <h2>We're glad you're here! Discover more about farming equipments and see current market price.</h2>
+        <a href="C:\Users\harin\Desktop\VS CODES\sd project\signup.html" class="button">Get Started</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; Smart Agro. All Rights Reserved.</p>
+    </footer>
+
+</body>
+
+
+</html>
+
+
+
